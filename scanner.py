@@ -26,15 +26,20 @@ def _relative_scores(all_feats: dict) -> dict:
             accels[s] = float(df["close"].pct_change().rolling(3).mean().iloc[-1])
         else:
             rets[s] = accels[s] = 0.0
-        deltas[s] = f["flow"]["delta_3m"]
+        # FIX KeyError: la clave en `raw` es "f", no "flow"
+        deltas[s] = f["f"]["delta_3m"]
+
     if not rets:
         return {s: 0.0 for s in all_feats}
+
     ret_s = pd.Series(rets)
     acc_s = pd.Series(accels)
     del_s = pd.Series(deltas)
+
     r_ret = (-ret_s).rank(pct=True)
     r_acc = (-acc_s).rank(pct=True)
     r_del = (-del_s).rank(pct=True)
+
     return {
         s: float(0.5 * r_ret[s] + 0.25 * r_acc[s] + 0.25 * r_del[s])
         for s in all_feats
