@@ -17,17 +17,28 @@ from orderflow import orderflow_features
 
 
 def _relative_scores(all_feats: dict) -> dict:
-    """Fuerza relativa por percentil: peor retorno, mayor aceleración, delta más negativo."""
+    """Fuerza relativa por percentil. Defensivo: no falla si faltan claves."""
     rets, accels, deltas = {}, {}, {}
     for s, f in all_feats.items():
-        df = f["snap"]["candles"]
-        if df is not None and len(df) > 3:
-            rets[s] = float(df["close"].pct_change(3).iloc[-1])
-            accels[s] = float(df["close"].pct_change().rolling(3).mean().iloc[-1])
+        # --- snap defensivo ---
+        snap = f.get("snap") or {}
+        df = snap.get("candles")
+        cols = getattr(df, "columns", [])
+        if df is not None and hasattr(df, "__len__") and len(df) > 3 and "close" in cols:
+            try:
+                rets[s] = float(df["close"].pct_change(3).iloc[-1])
+                accels[s] = float(df["close"].pct_change().rolling(3).mean().iloc[-1])
+            except Exception:
+                rets[s] = accels[s] = 0.0
         else:
             rets[s] = accels[s] = 0.0
-        # FIX KeyError: la clave en `raw` es "f", no "flow"
-        deltas[s] = f["f"]["delta_3m"]
+        # --- orderflow defensivo: acepta "f" o "flow" ---
+        flow = f.get("f") or f.get("flow") or {}
+        val = flow.get("delta_3m", 0.0)
+        try:
+            deltas[s] = float(val)
+        except (TypeError, ValueError):
+            deltas[s] = 0.0
 
     if not rets:
         return {s: 0.0 for s in all_feats}
