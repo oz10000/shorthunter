@@ -1,0 +1,2 @@
+minute,symbol,score,price,source,source_type,latency_ms,delta_3m,cvd_60s,spread_bps,imbalance
+1796309940,LTC,62.5,39.99,okx,rest,649,-1083.0,-1083.0,2.51,0.091
