@@ -17,10 +17,10 @@ WS_FRESHNESS_S = 3          # si el buffer WS tiene menos de esto, se usa
 
 # --- Pesos del Short Weakness Score (suman 1.0) ---
 WEIGHTS = {
-    "momentum": 0.25,
-    "structure": 0.25,
+    "momentum": 0.65,
+    "structure": 0.05,
     "orderflow": 0.30,
-    "relative": 0.20,
+    "relative": 0.00,
 }
 
 # --- Filtros de liquidez (no son pesos; penalizan el score final) ---
