@@ -23,3 +23,4 @@ minute,symbol,score,price,source,source_type,latency_ms,delta_3m,cvd_60s,spread_
 1796690940,AVAX,62.0,5.555,okx,rest,583,274.5,-429.6,1.8,0.307
 1796690940,LINK,62.0,7.366,okx,rest,595,2783.2,-161.4,1.36,0.345
 1796690940,LTC,60.7,35.18,okx,rest,591,481.0,74.9,2.84,0.174
+1796728980,BTC,64.0,47888.1,okx,rest,527,-64.15,-64.15,0.02,0.954
