@@ -54,3 +54,4 @@ minute,symbol,score,price,source,source_type,latency_ms,delta_3m,cvd_60s,spread_
 1797732360,ETH,63.2,1557.15,okx,rest,803,621.87,621.87,0.06,0.257
 1797732360,LINK,62.0,7.842,okx,rest,637,978.2,253.8,1.27,0.074
 1797792000,LTC,62.7,43.8,okx,rest,615,-258.2,-505.4,2.28,0.233
+1797814680,LTC,60.7,43.0,okx,rest,643,1386.3,19.0,2.33,0.264
